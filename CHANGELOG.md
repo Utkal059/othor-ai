@@ -9,6 +9,9 @@ Notable changes for people running Othor AI, newest first. The format follows
 ### Added
 - `make doctor` checks a machine before `make demo`: Docker with its daemon answering and Compose v2, uv, `make`, WSL 2 on Windows, and the six host ports (each `OTHOR_*_PORT` override honoured). It prints one line per check, says the command or setting that fixes each problem, and exits non-zero when it finds one. It needs only Python's standard library, so it runs before anything else is installed.
 
+### Fixed
+- AI usage: each model call is now recorded at the gateway's own time, the same time the monthly cap reads, instead of always the real current time. The two differ only under a fixed clock (as in the tests), where calls landed outside its month and the cap never tripped (`test_cap` and `test_any_model` failed from 1 Dec 2026).
+
 ## [0.39.0] - 2026-11-25
 
 ### Fixed

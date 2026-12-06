@@ -517,6 +517,9 @@ class ModelGateway:
                     latency_ms=int((time.perf_counter() - t0) * 1000),
                     guard_result=guard,
                     own_key=own,
+                    # the gateway's clock, as the cap reads it: else a call made under a test's
+                    # clock lands in today's month, not the clock's, and the cap never counts it
+                    created_at=self._now(),
                 )
             )
             s.commit()
